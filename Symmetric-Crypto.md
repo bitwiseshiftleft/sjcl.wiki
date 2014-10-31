@@ -85,7 +85,7 @@ hmac.digest()
 
 **Note:**  Once again, the only real purpose of using HMACs in SJCL is for compatibility with other protocols/systems.  If you just want data integrity without confidentiality, using [Authenticated Data](#authenticated-data) may be a safer option.
 
+***
 
-Key Derivation and Stretching
------------------------------
-
+### Footnotes
+1.  [sjcl.misc.pbkdf2](http://bitwiseshiftleft.github.io/sjcl/doc/symbols/sjcl.misc.html#.pbkdf2) :  For key derivation and stretching ([More info](http://en.wikipedia.org/wiki/PBKDF2))
