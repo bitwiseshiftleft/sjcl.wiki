@@ -29,8 +29,7 @@ Unfortunately, there's no way to retrieve the associated data from the `decrypt`
 ```javascript
 sjcl.decrypt("password", ciphertext) // Look for any thrown errors.
 
-// If you passed in a string, the following will be the input exactly.
-// If you passed in a bit array, the following will be base64 encoded.
+// Output will be a bit array.
 sjcl.json.decode(ciphertext).adata
 ```
 
@@ -85,3 +84,8 @@ hmac.digest()
 ```
 
 **Note:**  Once again, the only real purpose of using HMACs in SJCL is for compatibility with other protocols/systems.  If you just want data integrity without confidentiality, using [Authenticated Data](#authenticated-data) may be a safer option.
+
+
+Key Derivation and Stretching
+-----------------------------
+
