@@ -23,3 +23,43 @@ sjcl.hash.sha256.hash("Hello World!")
 ```
 
 The above will return a bit array, which you can convert into a more tractable form with any of the [[Codecs]].  (Bit arrays can also be passed as input for handling encodings other than utf8.)
+
+SJCL hashes can also be used similar to the way that Node.js does hashing:
+```javascript
+var h = new sjcl.hash.sha256()
+h.update(data[0])
+...
+h.update(data[n - 1])
+
+var out = h.finalize()
+```
+
+Hashing this way requires multiple lines of code but makes it easier to handle large files or streams.
+
+
+HMAC
+----
+
+SJCL supports building [HMACs](http://en.wikipedia.org/wiki/Hash-based_message_authentication_code) with any of the implemented hashes.  Once a secret key (*not a password!*) and a hash algorithm have been passed in, they work a lot like a hash.
+
+Their one-line API looks like:
+```javascript
+var key = ... // Either from an RBG or a PBKDF.
+var hmac = new sjcl.misc.hmac(key, sjcl.hash.sha256)
+
+hmac.encrypt("Hello World!") // Contrary to the name, there is no decrypt.
+```
+
+And their stream-centric API looks like:
+```javascript
+var key = ... // Still from an RBG or a PBKDF.
+var hmac = new sjcl.misc.hmac(key, sjcl.hash.sha256)
+
+hmac.update(data[0])
+...
+hmac.update(data[n - 1])
+
+hmac.digest()
+```
+
+**Note:**  Once again, the only real purpose of using HMACs in SJCL is for compatibility with other protocols/systems.  If you just want data integrity without confidentiality, using the `adata` parameter may be a safer option.
