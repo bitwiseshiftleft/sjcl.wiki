@@ -5,7 +5,7 @@ However, if you want to use any of the extensions like ECC or SRP, then you'll h
 ```bash
 $ git clone https://github.com/bitwiseshiftleft/sjcl.git
 $ cd sjcl
-$ ./configure # Any requests for extensions go here, e.g. --with-ecc --with-srp
+$ ./configure # Requests for extensions go here, e.g. --with-ecc --with-srp
 $ make sjcl.js
 $ make test  # If any of the tests fail, beware.
 ```
