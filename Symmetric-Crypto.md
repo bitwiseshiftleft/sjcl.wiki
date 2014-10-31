@@ -12,6 +12,28 @@ sjcl.decrypt("password", ciphertext) // Mode can be inferred.
 All three cipher modes are authenticated and confidential.  There's often little to no reason to change the cipher's mode of operation except for compatibility with another system.  OCB2 is the only one of the three that's encumbered by patents in the United States.
 
 
+Authenticated Data
+------------------
+
+All of the cipher modes above support *associated data*--data that's authenticated by the secret key (so it can't be changed), but is un-encrypted (so it can be read by anybody).
+
+Associated data is often used to attach public header information to a ciphertext to allow sorting or indexing without enabling decryption.  Another more security-conscious use would be putting timestamps or counters in the associated data to deter replay attacks.
+
+SJCL puts associated data in the `adata` parameter and assumes that it is either a string or a bit array.
+
+```javascript
+sjcl.encrypt("password", "Secrets!", {adata: "Not secrets!"})
+```
+
+Unfortunately, there's no way to retrieve the associated data from the `decrypt` function, so you have to decode the message and pull it out yourself:
+```javascript
+sjcl.decrypt("password", ciphertext) // Look for any thrown errors.
+
+// If you passed in a string, the following will be the input exactly.
+// If you passed in a bit array, the following will be base64 encoded.
+sjcl.json.decode(ciphertext).adata
+```
+
 Hashing
 -------
 
@@ -62,4 +84,4 @@ hmac.update(data[n - 1])
 hmac.digest()
 ```
 
-**Note:**  Once again, the only real purpose of using HMACs in SJCL is for compatibility with other protocols/systems.  If you just want data integrity without confidentiality, using the `adata` parameter may be a safer option.
+**Note:**  Once again, the only real purpose of using HMACs in SJCL is for compatibility with other protocols/systems.  If you just want data integrity without confidentiality, using [Authenticated Data](#authenticated-data) may be a safer option.
