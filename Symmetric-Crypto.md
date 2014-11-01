@@ -111,7 +111,7 @@ sjcl.random.addEntropy(buf, 1024, "crypto.randomBytes")
 
 However, in some cases there might not be easy access to random bytes so you would have to start the generator's collectors and wait until enough entropy has been gathered:
 ```javascript
-cont = function () {
+var cont = function () {
     sjcl.random.removeEventListener('seeded', cont)
 
     // Continue doing whatever.
