@@ -113,6 +113,8 @@ However, in some cases there might not be easy access to random bytes so you wou
 ```javascript
 var cont = function () {
     sjcl.random.removeEventListener('seeded', cont)
+    // The collectors can be turned off if no more entopy is needed.
+    // sjcl.random.stopCollectors()
 
     // Continue doing whatever.
     sjcl.random.randomWords(...)
