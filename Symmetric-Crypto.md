@@ -93,7 +93,7 @@ SJCL implements the [Fortuna](http://en.wikipedia.org/wiki/Fortuna_%28PRNG%29) p
 
 In most calls to Fortuna's API, you'll be asked to give an integer in the range 0 to 10 inclusive called the *paranoia*.  The paranoia level defines the quality of the randomness, 0 being lowest quality (good for testing only) and 10 being highest.
 
-Assuming many things, getting a random array is as simple as:
+Assuming that the generator is already seeded, getting a random array is as simple as:
 ```javascript
 sjcl.random.randomWords(numWords, paranoia)
 ```
