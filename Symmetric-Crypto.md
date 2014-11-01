@@ -124,7 +124,8 @@ sjcl.random.addEventListener('seeded', cont)
 sjcl.random.startCollectors()
 ```
 If a paranoia other than 6 is preferred, then append:  `sjcl.random.setDefaultParanoia(paranoia)`
-***
+
+Distinguishing between the two cases is fairly easy, as well.  If the [isReady](http://bitwiseshiftleft.github.io/sjcl/doc/symbols/sjcl.prng.html#isReady) function returns `0`, then you need to collect entropy.  If it returns `1` or `2`, then you can continue automatically.
 
 ### Footnotes
 1.  [sjcl.misc.pbkdf2](http://bitwiseshiftleft.github.io/sjcl/doc/symbols/sjcl.misc.html#.pbkdf2) :  For key derivation and stretching ([More info](http://en.wikipedia.org/wiki/PBKDF2))
