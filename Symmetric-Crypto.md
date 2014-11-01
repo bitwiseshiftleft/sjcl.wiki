@@ -85,6 +85,43 @@ hmac.digest()
 
 **Note:**  Once again, the only real purpose of using HMACs in SJCL is for compatibility with other protocols/systems.  If you just want data integrity without confidentiality, using [Associated Data](#associated-data) may be a safer option.
 
+
+Generating Random Bytes
+-----------------------
+
+SJCL implements the [Fortuna](http://en.wikipedia.org/wiki/Fortuna_%28PRNG%29) pseudo-random number generator.  When initialized, the generator is seeded with 128 random bytes from Node.js' `crypto` package or from the browser's random number generator.  If more entropy is required later, the generator can be re-seeded manually or it can collect random noise from key presses and mouse or computer movements.
+
+In most calls to Fortuna's API, you'll be asked to give an integer in the range 0 to 10 inclusive called the *paranoia*.  The paranoia level defines the quality of the randomness, 0 being lowest quality (good for testing only) and 10 being highest.
+
+Assuming many things, getting a random array is as simple as:
+```javascript
+sjcl.random.randomWords(numWords, paranoia)
+```
+where `numWords` is the number of random words to generate (4 bytes to a word) and `paranoia` is the value discussed above (`paranoia` will default to 6 if omitted).
+
+### Seeding the Generator
+
+If the environment allows easy access to random bytes, they can be piped into the generator with the [addEntropy](http://bitwiseshiftleft.github.io/sjcl/doc/symbols/sjcl.prng.html#addEntropy) function:
+```javascript
+var buf = crypto.randomBytes(1024 / 8) // 128 bytes
+buf = new Uint32Array(new Uint8Array(buf).buffer)
+
+sjcl.random.addEntropy(buf, 1024, "crypto.randomBytes")
+```
+
+However, in some cases there might not be easy access to random bytes so you would have to start the generator's collectors and wait until enough entropy has been gathered:
+```javascript
+cont = function () {
+    sjcl.random.removeEventListener('seeded', cont)
+
+    // Continue doing whatever.
+    sjcl.random.randomWords(...)
+}
+
+sjcl.random.addEventListener('seeded', cont)
+sjcl.random.startCollectors()
+```
+If a paranoia other than 6 is preferred, then append:  `sjcl.random.setDefaultParanoia(paranoia)`
 ***
 
 ### Footnotes
