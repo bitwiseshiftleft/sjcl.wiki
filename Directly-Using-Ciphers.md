@@ -13,7 +13,6 @@ var prp = new sjcl.cipher.aes(key)
 
 // Outputs a bitArray.
 sjcl.mode.ccm.encrypt(prp, plaintext, iv, adata)
-
 sjcl.mode.ccm.decrypt(prp, ciphertext, iv, adata)
 ```
 
