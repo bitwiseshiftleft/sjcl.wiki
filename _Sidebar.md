@@ -2,6 +2,7 @@
 * [[Getting Started]]
 * [[Codecs]]
 * [[Symmetric Crypto]]
+  * [[Directly Using Ciphers]]
 
 ***
 
