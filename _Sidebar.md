@@ -3,6 +3,7 @@
 * [[Codecs]]
 * [[Symmetric Crypto]]
   * [[Directly Using Ciphers]]
+* [[Asymmetric Crypto]]
 * [[In Other Languages]]
 
 ***
