@@ -73,3 +73,52 @@ sec = new sjcl.ecc.elGamal.secretKey(
     sjcl.ecc.curves.c256.field.fromBits(sjcl.codec.base64.toBits(sec))
 )
 ```
+
+
+Sending Messages
+----------------
+
+In addition to passwords or shared secret keys, the `sjcl.encrypt` function can also take ElGamal public keys as input and encrypt data such that only the holder of the private key can decrypt it.  The cipher modes, associated data, etc. still work as before in the [[Symmetric Crypto]] section.
+
+```javascript
+var pair = sjcl.ecc.elGamal.generateKeys(256)
+
+var ct = sjcl.encrypt(pair.pub, "Hello World!")
+var pt = sjcl.decrypt(pair.sec, ct)
+```
+
+It should be noted that this design only authenticates the receiver--the sender is functionally anonymous.
+
+### Finding Shared Secret Keys
+
+In the event that you need the shared secret key directly (to build your own protocol or something), a raw Diffie-Hellman exchange can be performed:
+
+```javascript
+// Party A's private key and party B's public key.
+var pub = ..., sec = ...
+
+// Returns shared secret key as bit array.
+sec.dh(pub)
+// [ 352201900, -2012199574, 600590189, ...
+```
+
+The derived key is the SHA-256 hash of the shared secret point.  It doesn't necessarily need to be put through a KDF, but it wouldn't hurt.
+
+
+Signing and Verifying
+---------------------
+
+To sign and verify a corpus of data:
+
+```javascript
+// Must be ECDSA!
+var pair = sjcl.ecc.ecdsa.generateKeys(256)
+
+var sig = pair.sec.sign(sjcl.hash.sha256.hash("Hello World!"))
+// [ 799253862, -791427911, -170134622, ...
+
+var ok = pair.pub.verify(sjcl.hash.sha256.hash("Hello World!"), sig)
+// Either `true` or an error will be thrown.
+```
+
+Like key pair generation, signature generation requires that the DRBG be seeded.  The hash (SHA-256 in the example) can be changed to SHA-1 or SHA-512, but it'll be truncated if it's too large for the curve's field.
