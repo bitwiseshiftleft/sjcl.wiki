@@ -4,21 +4,21 @@ Asymmetric crypto first has to be enabled with the `--with-ecc` option (see [[Ge
 Curves
 ------
 
-SJCL implements most of the NIST curves:
+SJCL implements a couple NIST and SECG curves:
 
-| Name  | Location             | Good Until |
-|-------|--------------------- |-----------:|
-| P-192 | sjcl.ecc.curves.c192 | 2020       |
-| P-224 | sjcl.ecc.curves.c224 | 2030       |
-| P-256 | sjcl.ecc.curves.c256 | >2030      |
-| P-384 | sjcl.ecc.curves.c384 | >>2030     |
-| K-192 | sjcl.ecc.curves.k192 | 2020       |
-| K-224 | sjcl.ecc.curves.k224 | 2030       |
-| K-256 | sjcl.ecc.curves.k256 | >2030      |
+| Name      | Location             | Good Until |
+|-----------|--------------------- |-----------:|
+| P-192     | sjcl.ecc.curves.c192 | 2020       |
+| P-224     | sjcl.ecc.curves.c224 | 2030       |
+| P-256     | sjcl.ecc.curves.c256 | >2030      |
+| P-384     | sjcl.ecc.curves.c384 | >>2030     |
+| secp192k1 | sjcl.ecc.curves.k192 | 2020       |
+| secp224k1 | sjcl.ecc.curves.k224 | 2030       |
+| secp256k1 | sjcl.ecc.curves.k256 | >2030      |
 
-Curves beginning with a P have a large prime characteristic and are generally the standard choice.
+Curves beginning with a `P` were defined by NIST and are generally the standard choice.
 
-Curves beginning with a K are called Koblitz curves--their defining feature is that they operate in a field of characteristic 2.  Koblitz curves operate faster, but many people are reluctant to use them in practice because small characteristic fields are less understood.
+Curves beginning with `secp` are called Koblitz curves--they work significantly faster than the NIST curves but are rarely seen outside of some specific, high-throughput environments.
 
 The number at the end of the name denotes the curve's bitsize.  On a curve of `n` bits, the private key is `n` bits and the public key is `2n` bits.
 
