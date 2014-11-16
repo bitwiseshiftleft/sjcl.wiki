@@ -4,6 +4,7 @@
 * [[Symmetric Crypto]]
   * [[Directly Using Ciphers]]
 * [[Asymmetric Crypto]]
+  * [[Arithmetic]]
 * [[In Other Languages]]
 
 ***
