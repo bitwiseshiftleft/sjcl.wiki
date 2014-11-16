@@ -22,9 +22,9 @@ Along with a few notes, the rest of the library is fairly easy to figure out fro
 1.  All methods return their output.  Methods that end with an `M` don't copy `this` to a separate variable, so it will change to the value that's returned.  The same function without the M ensures that `this` remains the same after it's called.
 2.  'Normalizing' means propagating carries.  You only need to call the `.normalize()` or `.cnormalize()` after doing a batch of addition or subtraction.
 
-And as another little sanity test, here's part of a toy RSA implementation:
+And as another little sanity test, here's part of a toy CRT implementation:
 ```javascript
-// Define RSA parameters.
+// Define parameters.
 var p = new sjcl.bn(6307),
     q = new sjcl.bn(7919),
     N = p.mul(q)
@@ -32,7 +32,8 @@ var p = new sjcl.bn(6307),
 var e = new sjcl.bn(3)
 
 // Chinese Remainder Theorem
-// Calculate d, the inverse of e mod N
+// Calculate d, the inverse of e mod N=pq
+// by combining inverses mod p and mod q
 var a = e.inverseMod(p),
     b = e.inverseMod(q)
 
@@ -50,3 +51,12 @@ console.log("Inverses? ", test.equals(one))
 //   Calculated d: 0xfe08ba
 //   Inverses?  true
 ```
+
+
+### Fields
+
+The normal big number library operates in the ring of integers, so to abstract away from calling the `mod` method every other line, SJCL implements specific fields which look similar to normal big numbers, but instead perform field operations.
+
+In a field, there's no need to call `mod` (`mulmod`, `powermod`, or `inverseMod`) because, as mentioned, operations are already in the field.  Fields implement a new method called `.inverse()` which returns the multiplicative inverse of the element.  They also implement `.reduce()` and `.fullReduce()`--both simply marshal the stored value back into the field in case addition or subtraction has pushed it out.  The former is approximate but fast, the latter is exact but expensive.
+
+Currently, only fields with prime order are implemented.
