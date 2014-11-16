@@ -47,6 +47,6 @@ var one  = new sjcl.bn(1),
 
 console.log("Inverses? ", test.equals(one))
 // Output:
-// Calculated d: 0xfe08ba
-// Good?  true
+//   Calculated d: 0xfe08ba
+//   Inverses?  true
 ```
