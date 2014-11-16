@@ -64,7 +64,7 @@ Currently, only fields for supported elliptic curves are implemented, in additio
 ```javascript
 var a = new sjcl.bn.prime.p256(2)
 a.power(5000).toString()
-// Value:  0x92b7b8427b64df31da69a98bbc8660dcf282d78b409492bac1c27ba5780830ca
+// Value: 0x92b7b8427b64df31da69a98bbc8660dcf282d78b409492bac1c27ba5780830ca
 // Running time:  Very fast
 
 // As opposed to:
