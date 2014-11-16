@@ -60,3 +60,15 @@ The normal big number library operates in the ring of integers, so to abstract a
 In a field, there's no need to call `mod` (`mulmod`, `powermod`, or `inverseMod`) because, as mentioned, operations are already in the field.  Fields implement a new method called `.inverse()` which returns the multiplicative inverse of the element.  They also implement `.reduce()` and `.fullReduce()`--both simply marshal the stored value back into the field in case addition or subtraction has pushed it out.  The former is approximate but fast, the latter is exact but expensive.
 
 Currently, only fields for supported elliptic curves are implemented, in addition to `p521` (for curve NIST P-521), `p127` (unknown origin), and `p25519` (for Curve25519).  All of them have large prime characteristic.
+
+```javascript
+var a = new sjcl.bn.prime.p256(2)
+a.power(5000).toString()
+// Value:  0x92b7b8427b64df31da69a98bbc8660dcf282d78b409492bac1c27ba5780830ca
+// Running time:  Very fast
+
+// As opposed to:
+var b = new sjcl.bn(2)
+b.power(5000).toString()
+// Which will freeze Node.
+```
