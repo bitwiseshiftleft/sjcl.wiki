@@ -2,6 +2,7 @@
 
 Underlying SJCL's ECC module are fully functional big number and elliptic curve arithmetic libraries which can implement tons of other cryptosystems from textbook RSA to elliptic curve ElGamal encryption.  This page is intended to be an introduction to using the libraries and an overview of what they're capable of.
 
+The big number library has to be enabled with the `--with-bn` option.
 
 Big Numbers
 -----------
