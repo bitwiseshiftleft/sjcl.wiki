@@ -11,6 +11,7 @@ sjcl.decrypt("password", ciphertext) // Mode can be inferred.
 
 All three cipher modes are authenticated and confidential.  There's often little to no reason to change the cipher's mode of operation except for compatibility with another system.  OCB2 is the only one of the three that's encumbered by patents in the United States.
 
+If the first argument given is a `String`, SJCL will assume that it is a possibly low-entropy *password* and will derive a suitable key with PBKDF2 and a random salt.  However, if the first argument is a `bitArray` of the appropriate length (for AES, 128 or 256 bits), SJCL will pass it directly to the cipher without any manipulation, assuming that the user has already handled key generation.  (The first argument can also be an ElGamal public key.  See:  [[Asymmetric Crypto]])
 
 Associated Data
 ---------------
