@@ -37,7 +37,7 @@ sjcl.json.decode(ciphertext).adata
 Hashing
 -------
 
-SJCL supports [SHA-1](http://en.wikipedia.org/wiki/SHA-1), [SHA-256](http://en.wikipedia.org/wiki/SHA-2), and SHA-512, but only SHA-256 is enabled by default.  The other two can be included with the `--with-sha1` or `--with-sha512` options.  (See [[Getting Started]])
+SJCL supports [SHA-1](http://en.wikipedia.org/wiki/SHA-1), [SHA-256](http://en.wikipedia.org/wiki/SHA-2), SHA-512, and [RIPEMD-160](http://en.wikipedia.org/wiki/RIPEMD), but only SHA-256 is enabled by default.  The other three can be included with the `--with-sha1`, `--with-sha512`, or `--with-ripemd160` options.  (See [[Getting Started]])
 
 Hashing a string is as simple as:
 ```javascript
