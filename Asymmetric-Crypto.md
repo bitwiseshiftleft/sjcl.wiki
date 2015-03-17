@@ -12,6 +12,7 @@ SJCL implements a couple NIST and SECG curves:
 | P-224     | sjcl.ecc.curves.c224 | 2030       |
 | P-256     | sjcl.ecc.curves.c256 | >2030      |
 | P-384     | sjcl.ecc.curves.c384 | >>2030     |
+| P-521     | sjcl.ecc.curves.c521 | >>2030     |
 | secp192k1 | sjcl.ecc.curves.k192 | 2020       |
 | secp224k1 | sjcl.ecc.curves.k224 | 2030       |
 | secp256k1 | sjcl.ecc.curves.k256 | >2030      |
