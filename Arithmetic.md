@@ -112,6 +112,8 @@ P.mult(k) // Outputs affine
 P.toJac().mult(k, P) // Outputs Jacobian
 ```
 
+Multiplication on affine coordinates only requires the point and the multiplier `k`, but multiplication on Jacobian coordinates requires the point, the multiplier, and the point's affine conversion, meaning you can chain multiplication on affine points but not on Jacobian points.   (For example, calculating `k * j * G`, is just `G.mult(j).mult(k)`.)
+
 SJCL has also implemented a few efficiency-conscious functions on Jacobian coordinates like `P.doubl()`, which calculates `2P` faster than multiplying by 2, and `.mult2(...)`, which calculates `kP + jQ` faster than 2 multiplications and 1 addition:
 ```javascript
 // P and Q must both be in affine coordinates
