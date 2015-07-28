@@ -21,5 +21,5 @@ sjcl.codec.hex.fromBits(out)
 
 **Notes:**
 
-1. Base64 URL is the same as Base64, but without the trailing equals signs.
+1. Base64 URL is the same as Base64, except characters '+' and '/' are replaced with '-' and '_'
 2. Bytes must be included with the `--with-codecBytes` option.
