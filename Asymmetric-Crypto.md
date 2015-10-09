@@ -5,7 +5,6 @@ Curves
 ------
 
 SJCL implements a couple NIST and SECG curves:
-
 | Name      | Location             | Good Until |
 |-----------|--------------------- |-----------:|
 | P-192     | sjcl.ecc.curves.c192 | 2020       |
@@ -100,6 +99,10 @@ var pub = ..., sec = ...
 
 // Returns shared secret key as bit array.
 sec.dh(pub)
+// [ 352201900, -2012199574, 600590189, ...
+
+// Returns shared secret compatible with Java generateSecret.
+sec.dhJavaEc(pub)
 // [ 352201900, -2012199574, 600590189, ...
 ```
 
