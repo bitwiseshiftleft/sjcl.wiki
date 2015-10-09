@@ -5,6 +5,7 @@ Curves
 ------
 
 SJCL implements a couple NIST and SECG curves:
+-
 | Name      | Location             | Good Until |
 |-----------|--------------------- |-----------:|
 | P-192     | sjcl.ecc.curves.c192 | 2020       |
