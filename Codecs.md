@@ -1,4 +1,4 @@
-Internally, SJCL does all computation on [bitArrays](bitwiseshiftleft.github.io/sjcl/doc/symbols/sjcl.bitArray.html) (analogous to Node.js' `Buffer`).  To make working with data from a variety of sources easier, there are several supported codecs which handle translating between SJCL's `bitArrays` and other encodings.
+Internally, SJCL does all computation on [bitArrays](http://bitwiseshiftleft.github.io/sjcl/doc/bitArray.js.html) (analogous to Node.js' `Buffer`).  To make working with data from a variety of sources easier, there are several supported codecs which handle translating between SJCL's `bitArrays` and other encodings.
 
 All codecs present the exact same API:  A `fromBits` function which takes a `bitArray` and outputs an encoding (usually a `String`) and a `toBits` function which takes an encoded object and outputs a `bitArray`.
 ```javascript
